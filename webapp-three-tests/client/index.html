@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard 任務清單</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>TaskBoard 任務清單</h1>
+      <p>Rust（Axum）API + 原生 JavaScript client。三層測試示範：單元測試、API 系統測試、Playwright E2E。</p>
+    </header>
+
+    <section class="stats" aria-label="任務統計">
+      <div class="stat"><span class="stat-value" data-testid="stat-total">0</span><span>全部</span></div>
+      <div class="stat"><span class="stat-value" data-testid="stat-pending">0</span><span>待辦</span></div>
+      <div class="stat"><span class="stat-value" data-testid="stat-done">0</span><span>已完成</span></div>
+      <div class="stat"><span class="stat-value" data-testid="stat-overdue">0</span><span>已逾期</span></div>
+      <div class="stat"><span class="stat-value" data-testid="stat-rate">0%</span><span>完成率</span></div>
+    </section>
+
+    <form id="task-form" class="card" novalidate>
+      <div class="field field-wide">
+        <label for="title">任務標題</label>
+        <input id="title" data-testid="title-input" type="text" maxlength="120"
+               placeholder="例如：交期末報告" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="category">分類</label>
+        <input id="category" data-testid="category-input" type="text" list="categories"
+               placeholder="一般" autocomplete="off">
+        <datalist id="categories">
+          <option value="一般"></option>
+          <option value="學校"></option>
+          <option value="工作"></option>
+          <option value="生活"></option>
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="priority">優先級</label>
+        <select id="priority" data-testid="priority-select">
+          <option value="low">低</option>
+          <option value="medium" selected>中</option>
+          <option value="high">高</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="due-date">截止日期</label>
+        <input id="due-date" data-testid="due-date-input" type="date">
+      </div>
+      <button type="submit" class="primary" data-testid="add-button">新增任務</button>
+      <p class="error" data-testid="error-message" role="alert" hidden></p>
+    </form>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="狀態篩選">
+          <button type="button" data-filter="all" data-testid="filter-all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="pending" data-testid="filter-pending" aria-pressed="false">待辦</button>
+          <button type="button" data-filter="done" data-testid="filter-done" aria-pressed="false">已完成</button>
+        </div>
+        <div class="field search">
+          <label for="search">搜尋</label>
+          <input id="search" data-testid="search-input" type="search" placeholder="標題或分類">
+        </div>
+      </div>
+
+      <ul id="task-list" data-testid="task-list"></ul>
+      <p class="empty" data-testid="empty-state">目前沒有任務，先在上面新增一件吧。</p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
